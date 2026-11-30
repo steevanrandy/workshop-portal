@@ -8,7 +8,11 @@
 
     {% for workshop in page_obj %}
         <article>
-            <h2>{{ workshop.title }}</h2>
+            <h2>
+                <a href="{% url 'workshops:detail' workshop.pk %}">
+                    {{ workshop.title }}
+                </a>
+            </h2>
 
             {% if workshop.session_date|date:"Y-m-d" == today %}
                 <strong>Today</strong>

@@ -1,5 +1,5 @@
 from django.core.paginator import Paginator
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
 from .models import Workshop
@@ -17,4 +17,14 @@ def workshop_list(request):
         request,
         "workshops/workshop_list.html",
         {"page_obj": page_obj},
+    )
+
+
+def workshop_detail(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+
+    return render(
+        request,
+        "workshops/workshop_detail.html",
+        {"workshop": workshop},
     )

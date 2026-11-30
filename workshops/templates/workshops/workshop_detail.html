@@ -1,0 +1,21 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}{{ workshop.title }} | Workshop Portal{% endblock %}
+
+{% block content %}
+    <h1>{{ workshop.title }}</h1>
+    <p><strong>Speaker:</strong> {{ workshop.speaker_name }}</p>
+    <p><strong>Email:</strong> {{ workshop.speaker_email }}</p>
+    <p><strong>Date:</strong> {{ workshop.session_date|date:"d M Y" }}</p>
+    <p>
+        <strong>Time:</strong>
+        {{ workshop.start_time|time:"H:i" }}–{{ workshop.end_time|time:"H:i" }}
+    </p>
+    <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+    <p><strong>Seat limit:</strong> {{ workshop.seat_limit }}</p>
+
+    <h2>About this workshop</h2>
+    {{ workshop.description|linebreaks }}
+
+    <a href="{% url 'workshops:list' %}">Back to workshop catalog</a>
+{% endblock %}
