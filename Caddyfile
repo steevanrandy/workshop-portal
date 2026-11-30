@@ -1,0 +1,19 @@
+{
+    admin off
+    auto_https off
+}
+
+:{$PORT:8080} {
+    handle_path /media/* {
+        root * /data/media
+        header X-Content-Type-Options nosniff
+        file_server
+    }
+    handle_path /static/* {
+        root * /app/staticfiles
+        file_server
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8001
+    }
+}
