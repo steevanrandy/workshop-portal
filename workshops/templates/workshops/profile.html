@@ -1,0 +1,15 @@
+{% extends "workshops/base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<h1>My profile</h1>
+<p>{{ user.username }}</p>
+{% if profile_record.photo %}
+    <img src="{{ profile_record.photo.url }}" alt="Your profile photo"
+         width="140" height="140" style="object-fit: cover; border-radius: 50%;">
+{% endif %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save profile photo</button>
+</form>
+{% endblock %}

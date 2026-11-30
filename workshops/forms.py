@@ -1,7 +1,7 @@
 from django import forms
 from django.utils import timezone
 
-from .models import Workshop
+from .models import UserProfile, Workshop
 
 
 class WorkshopForm(forms.ModelForm):
@@ -38,3 +38,25 @@ class WorkshopForm(forms.ModelForm):
             self.fields["session_date"].widget.attrs["min"] = (
                 timezone.localdate().isoformat()
             )
+
+
+class ProfilePhotoForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ["photo"]
+        labels = {"photo": "Profile photo"}
+        help_texts = {"photo": "Choose a JPG, JPEG, PNG, or WEBP image up to 2 MB."}
+        widgets = {
+            "photo": forms.FileInput(
+                attrs={"accept": ".jpg,.jpeg,.png,.webp"}
+            ),
+        }
+
+    def clean_photo(self):
+        photo = self.cleaned_data["photo"]
+        image = getattr(photo, "image", None)
+
+        if image is not None and image.format not in {"JPEG", "PNG", "WEBP"}:
+            raise forms.ValidationError("Choose a JPG, PNG, or WEBP image.")
+
+        return photo

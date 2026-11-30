@@ -1,0 +1,24 @@
+{% extends "workshops/base.html" %}
+{% block title %}{{ heading }} | Workshop Portal{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save workshop</button>
+</form>
+
+<script>
+    const start = document.getElementById("id_start_time");
+    const end = document.getElementById("id_end_time");
+
+    function checkDuration() {
+        const invalid = start.value && end.value && end.value <= start.value;
+        end.setCustomValidity(invalid ? "End time must be later than start time." : "");
+    }
+
+    start.addEventListener("input", checkDuration);
+    end.addEventListener("input", checkDuration);
+    checkDuration();
+</script>
+{% endblock %}

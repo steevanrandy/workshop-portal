@@ -17,5 +17,12 @@
     <h2>About this workshop</h2>
     {{ workshop.description|linebreaks }}
 
-    <a href="{% url 'workshops:list' %}">Back to workshop catalog</a>
+    {% if user == workshop.created_by %}
+        <p>
+            <a href="{% url 'workshops:edit' workshop.pk %}">Edit workshop</a>
+            &middot;
+            <a href="{% url 'workshops:delete' workshop.pk %}">Delete workshop</a>
+        </p>
+    {% endif %}
+<a href="{% url 'workshops:list' %}">Back to workshop catalog</a>
 {% endblock %}

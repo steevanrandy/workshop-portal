@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 
@@ -43,3 +43,28 @@ class Workshop(models.Model):
 
     def __str__(self):
         return self.title
+
+
+def validate_photo_size(photo):
+    if photo.size > 2 * 1024 * 1024:
+        raise ValidationError("Choose a photo that is 2 MB or smaller.")
+
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profile",
+    )
+    photo = models.ImageField(
+        upload_to="profile_photos/",
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=["jpg", "jpeg", "png", "webp"]
+            ),
+            validate_photo_size,
+        ],
+    )
+
+    def __str__(self):
+        return self.user.get_username()

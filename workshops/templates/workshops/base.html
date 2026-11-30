@@ -4,13 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Workshop Portal{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            color: #192e40;
+            background: #f3f6f8;
+        }
+
+        .site-header {
+            background: #133447;
+            color: white;
+            border-bottom: 4px solid #47bfae;
+        }
+
+        .header-inner, main {
+            width: min(92%, 960px);
+            margin: 0 auto;
+        }
+
+        .header-inner, nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-inner {
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .department {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        a {
+            color: #07675f;
+            text-underline-offset: 3px;
+        }
+
+        .site-header a {
+            color: white;
+        }
+
+        .signup-link, button {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 0;
+            border-radius: 6px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .site-header .signup-link {
+            background: white;
+            color: #133447;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 2rem 0 3rem;
+        }
+
+        h1 {
+            margin: 0 0 1.25rem;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+        }
+
+        article, main form {
+            margin-bottom: 1rem;
+            padding: 1.25rem;
+            border: 1px solid #cddade;
+            border-radius: 10px;
+            background: white;
+        }
+
+        article h2 {
+            margin: 0 0 0.4rem;
+            font-size: 1.25rem;
+        }
+
+        article p {
+            margin: 0.35rem 0;
+        }
+
+        article > strong {
+            display: inline-block;
+            padding: 0.1rem 0.6rem;
+            border-radius: 1rem;
+            background: #d9f3ed;
+            color: #165f52;
+            font-size: 0.85rem;
+        }
+
+        main form {
+            max-width: 620px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+        }
+
+        input:not([type="hidden"]), select, textarea {
+            width: 100%;
+            margin-top: 0.3rem;
+            padding: 0.65rem;
+            border: 1px solid #879ba5;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        button {
+            background: #07675f;
+            color: white;
+        }
+
+        .helptext {
+            color: #485e6b;
+            font-size: 0.9rem;
+        }
+
+        .errorlist {
+            color: #a02222;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <p>Postgraduate Computer Science Department</p>
-        <nav>
-            <a href="{% url 'workshops:list' %}">Workshop catalog</a>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="department">Postgraduate Computer Science Department</p>
+
+            <nav aria-label="Main navigation">
+                <a href="{% url 'workshops:list' %}">Workshop catalog</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'workshops:propose' %}">Propose workshop</a>
+                    <a href="{% url 'workshops:profile' %}">My profile</a>
+<span>Signed in as {{ user.username }}</span>
+                    <form method="post" action="{% url 'workshops:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'workshops:login' %}">Log in</a>
+                    <a class="signup-link" href="{% url 'workshops:signup' %}">
+                        Sign up
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
     </header>
 
     <main>

@@ -1,0 +1,11 @@
+{% extends "workshops/base.html" %}
+{% block title %}Delete workshop{% endblock %}
+{% block content %}
+<h1>Delete workshop</h1>
+<p>Delete <strong>{{ workshop.title }}</strong> from the catalog?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete workshop</button>
+    <a href="{% url 'workshops:detail' workshop.pk %}">Cancel</a>
+</form>
+{% endblock %}
