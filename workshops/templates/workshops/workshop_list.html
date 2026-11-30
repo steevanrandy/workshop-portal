@@ -1,0 +1,49 @@
+{% extends "workshops/base.html" %}
+
+{% block title %}Upcoming Workshops{% endblock %}
+
+{% block content %}
+    <h1>Upcoming workshops</h1>
+    {% now "Y-m-d" as today %}
+
+    {% for workshop in page_obj %}
+        <article>
+            <h2>{{ workshop.title }}</h2>
+
+            {% if workshop.session_date|date:"Y-m-d" == today %}
+                <strong>Today</strong>
+            {% else %}
+                <strong>Upcoming</strong>
+            {% endif %}
+
+            <p>Speaker: {{ workshop.speaker_name }}</p>
+            <p>
+                {{ workshop.session_date|date:"d M Y" }},
+                {{ workshop.start_time|time:"H:i" }}–{{ workshop.end_time|time:"H:i" }}
+            </p>
+            <p>Venue: {{ workshop.venue }} · Seat limit: {{ workshop.seat_limit }}</p>
+        </article>
+    {% empty %}
+        <p>No upcoming workshops.</p>
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="Catalog pages">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+
+            {% for number in page_obj.paginator.page_range %}
+                {% if number == page_obj.number %}
+                    <strong aria-current="page">{{ number }}</strong>
+                {% else %}
+                    <a href="?page={{ number }}">{{ number }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}
